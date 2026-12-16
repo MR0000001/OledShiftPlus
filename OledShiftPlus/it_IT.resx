@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -137,5 +137,35 @@
   </data>
   <data name="label7" xml:space="preserve">
     <value>movimenti</value>
+  </data>
+  <data name="trayShow" xml:space="preserve">
+    <value>Mostra finestra</value>
+  </data>
+  <data name="trayAutomation" xml:space="preserve">
+    <value>Automazione</value>
+  </data>
+  <data name="trayAutoStart" xml:space="preserve">
+    <value>Avvio automatico con Windows</value>
+  </data>
+  <data name="trayExit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="trayMinimized" xml:space="preserve">
+    <value>OledShiftPlus è ancora in esecuzione nella traybar.</value>
+  </data>
+  <data name="trayAutoStartError" xml:space="preserve">
+    <value>Impossibile aggiornare l'avvio automatico di Windows.</value>
+  </data>
+  <data name="closeDialogTitle" xml:space="preserve">
+    <value>Chiudi OledShiftPlus</value>
+  </data>
+  <data name="closeDialogMessage" xml:space="preserve">
+    <value>Vuoi chiudere completamente OledShiftPlus o ridurlo nella traybar?</value>
+  </data>
+  <data name="closeDialogClose" xml:space="preserve">
+    <value>Chiudi app</value>
+  </data>
+  <data name="closeDialogMinimize" xml:space="preserve">
+    <value>Minimizza nella traybar</value>
   </data>
 </root>

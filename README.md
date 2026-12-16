@@ -16,3 +16,13 @@ Usage:
 Download OledShiftPlus.exe & settings.json
 
 Run OledShiftPlus.exe
+
+Tray icon (right click):
+
+- Show window
+- Automation [ON/OFF]: enables or disables the automatic window movement
+- Start with Windows: registers OledShiftPlus to start minimized at Windows login
+- Exit
+
+Clicking the window's X asks whether to close the app or minimize it to the tray.
+The minimize button also sends the app to the tray.

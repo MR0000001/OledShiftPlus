@@ -258,12 +258,18 @@ namespace OledShiftPlus
 
         }
 
-        public Form1()
+        public Form1() : this(false)
+        {
+        }
+
+        public Form1(bool startMinimized)
         {
             InitializeComponent();
+            this.startMinimized = startMinimized;
             settingsFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.json");
             // Inizializza l'overlay
             overlayForm = new OverlayForm();
+            Resize += Form1_Resize;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -296,6 +302,7 @@ namespace OledShiftPlus
                 selectedCulture = new CultureInfo("it-IT");
                 // Carica le risorse corrispondenti alla lingua selezionata
                 ResourceManager rm = new ResourceManager("OledShiftPlus.it_IT", Assembly.GetExecutingAssembly());
+                resourceManager = rm;
                 traduciUI(rm, selectedCulture);
 
             }
@@ -307,6 +314,7 @@ namespace OledShiftPlus
 
             settings = Settings.Load(settingsFilePath);
             ApplySettings();
+            SetupTrayIcon();
 
 
             if (listBox1.SelectedItem != null)
@@ -378,17 +386,9 @@ namespace OledShiftPlus
 
             textBox4.Text = settings.ptotal.ToString();
             textBox5.Text = settings.pwhite.ToString();
-            auto = settings.AutoMode;
             overlay = settings.OverlayEnabled;
             restorepos = settings.restorepos;
-            if (auto)
-            {
-                button2.Text = button2.Text.Replace("[OFF]", "[ON]");
-            }
-            else
-            {
-                button2.Text = button2.Text.Replace("[ON]", "[OFF]");
-            }
+            SetAutoMode(settings.AutoMode);
 
             if (overlay)
             {
@@ -419,16 +419,7 @@ namespace OledShiftPlus
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (auto)
-            {
-                auto = false;
-                button2.Text = button2.Text.Replace("[ON]", "[OFF]");
-            }
-            else
-            {
-                auto = true;
-                button2.Text = button2.Text.Replace("[OFF]", "[ON]");
-            }
+            SetAutoMode(!auto);
         }
 
         public static int GetMovepx(string text)
@@ -458,7 +449,20 @@ namespace OledShiftPlus
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (!exiting && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                if (!closePromptOpen)
+                {
+                    closePromptOpen = true;
+                    BeginInvoke(new Action(PromptCloseAction));
+                }
+
+                return;
+            }
+
             SaveSettings();
+            DisposeTrayIcon();
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
